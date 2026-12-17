@@ -5,7 +5,7 @@ const Navbar = ({ brand = 'My Site', items = [], side = 'top', color = ['#1a1a1a
   const [activeMenu, setActiveMenu] = useState(null)
   const navRef = useRef(null)
 
-  const toggleMenu = (id) => {
+  function toggleMenu(id) {
     if (activeMenu === id) {
       setActiveMenu(null)
     } else {
@@ -16,30 +16,26 @@ const Navbar = ({ brand = 'My Site', items = [], side = 'top', color = ['#1a1a1a
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
-        setActiveMenu(null) // closes whatever menu is open
+        setActiveMenu(null) // closes whatever menu is open when escape is pressed
       }
     }
 
     const onOutsideClick = (e) => {
       if (navRef.current && !navRef.current.contains(e.target)) {
-        setActiveMenu(null)
+        setActiveMenu(null) // closes the menu when something is open
       }
     }
 
     document.addEventListener('keydown', onKeyDown)
     document.addEventListener('click', onOutsideClick)
-
-    return () => {
-      document.removeEventListener('keydown', onKeyDown)
-      document.removeEventListener('click', onOutsideClick)
-    }
+    
   }, [])
 
   return (
     <nav
-      ref={navRef}
-      className={`navbar navbar-${side}`}
-      style={{ backgroundColor: color[0], color: color[1] }}
+      ref = {navRef}
+      className ={`navbar navbar-${side}`}
+      style = {{ backgroundColor: color[0], color: color[1] }}
     >
       <div className="brand">{brand}</div>
       <div className="items">
