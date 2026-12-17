@@ -46,10 +46,10 @@ const Navbar = ({ brand = 'My Site', items = [], side = 'top', color = ['#1a1a1a
         {items.map((item) => {
           return (
             <NavItem
-              key={item.id}
-              item={item}
-              isOpen={activeMenu === item.id}
-              onToggle={() => toggleMenu(item.id)}
+              key = {item.id}
+              item = {item}
+              isOpen = {activeMenu === item.id}
+              onToggle = {() => toggleMenu(item.id)}
             />
           )
         })}
