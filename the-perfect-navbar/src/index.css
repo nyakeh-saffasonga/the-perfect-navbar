@@ -1,6 +1,6 @@
 @import './base.css';
 
-.navbar {
+.navbar-top {
   display: flex;
   flex-direction: row;
   justify-content: space-around;
@@ -8,4 +8,16 @@
   min-height: 15vh;
   background-color: black;
   width: 100vw;
+}
+
+.navbar-bottom {
+  
+}
+
+.navbar-left {
+
+}
+
+.navbar-right {
+
 }

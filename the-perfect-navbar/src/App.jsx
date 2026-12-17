@@ -1,19 +1,11 @@
-import { useState } from 'react'
 import './index.css'
 import Navbar from './components/Navbar/Navbar.jsx'
-import NavItem from './components/Navbar/NavItem.jsx'
-// import SubMenu from './components/Navbar/SubMenu.jsx'
+import mainMenu from './data.js'
 
 function App() {
   return (
     <main>
-      <Navbar />
-      ------
-      <NavItem 
-        itemType = "link"
-        link = "https://google.com"
-        linkText = "Google" 
-      />
+      <Navbar brand="My Site" items={mainMenu} />
     </main>
   )
 }

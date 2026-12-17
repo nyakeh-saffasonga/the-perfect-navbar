@@ -1,30 +1,20 @@
 import React from 'react'
-import SubMenu from './SubMenu'
+import NavItem from './NavItem'
 
-const mainMenu = [
-  { id: "home", label: "Home", href: "#home" },
-  {
-    id: "classes",
-    label: "Classes",
-    children: [
-      { id: "web", label: "Web Dev", href: "#web" },
-      { id: "ai", label: "AI Foundations", href: "#ai" }
-    ]
-  },
-  { id: "contact", label: "Contact", href: "#contact" }
-] 
-
-const Navbar = (items) => {
-
+const Navbar = ({ brand = 'My Site', items = [], side = 'top', color = ['#1a1a1a', '#ffffff'] }) => {
   return (
-    <div className='navbar'>
-      <div className='brand'>thing1</div>
-      <div className='items'>{items.map((item => {
-        if (item.keys(user).length
-      }))}</div>
-    </div>
+    <nav
+      className={`navbar navbar-${side}`}
+      style={{ backgroundColor: color[0], color: color[1] }}
+    >
+      <div className="brand">{brand}</div>
+      <div className="items">
+        {items.map((item) => (
+          <NavItem key={item.id} item={item} />
+        ))}
+      </div>
+    </nav>
   )
 }
-
 
 export default Navbar

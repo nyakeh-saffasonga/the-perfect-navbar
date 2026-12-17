@@ -1,35 +1,21 @@
-import React, { Children } from 'react'
+import React from 'react'
+import SubMenu from './SubMenu'
 
+function NavItem({ item }) {
+  if (item.children) {
+    return (
+      <div className="nav-item">
+        <button type="button">{item.label}</button>
+        <SubMenu items={item.children} />
+      </div>
+    )
+  }
 
-testItems = [
-    {
-        itemType: "link",
-        link: "https://google.com",
-        linkText: "Google" 
-    },
-    {
-        itemType: "button",
-        children: [
-            {
-
-            },
-        ] 
-    }  
-]
-
-function NavItem(itemType = "link", link = "#", linkText = "Link") {
-    if (itemType = "link") {
-        return (
-            <a href={link}>{linkText}</a>
-        )
-    } 
-    // else if (item.itemType = "button") {
-    //     return (
-    //         <SubMenu 
-    //             item = item
-    //         />
-    //     )
-    // }
+  return (
+    <a className="nav-link" href={item.href}>
+      {item.label}
+    </a>
+  )
 }
 
 export default NavItem
